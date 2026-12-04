@@ -30,11 +30,18 @@ Then open http://localhost:8080.
 
 For a custom domain on GitHub Pages, add a `CNAME` file containing just the domain.
 
-## After it has a URL
+## Live site
 
-1. In `index.html`, add `<link rel="canonical" href="https://THE-URL/">` and `<meta property="og:url" content="https://THE-URL/">`. Also change the `og:image` content to the absolute URL `https://THE-URL/assets/images/social-card.png`, because LinkedIn and Slack ignore a relative path.
-2. Optionally add a `sitemap.xml` and a `Sitemap:` line in `robots.txt`.
-3. Save the URL to her ApplyEze profile (`portfolio_url` / `personal_website_url`) so application forms can fill in the website field.
+Hosted on GitHub Pages from `main` (root) of the public repo
+`F1jobs-Portfolio-websites/sandhya-mahanandigari-portfolio`:
+
+https://f1jobs-portfolio-websites.github.io/sandhya-mahanandigari-portfolio/
+
+A push to `main` redeploys it in a minute or two.
+
+The canonical link, `og:url` and `og:image` in `index.html` use that absolute URL, because LinkedIn and Slack ignore a relative image path. `404.html` links with the `/sandhya-mahanandigari-portfolio/` prefix, because Pages serves it for every missing path under the project, so a plain relative path would break on nested URLs.
+
+If the site moves to a custom domain, add a `CNAME` file containing just the domain, then change those absolute URLs in `index.html` and the `/sandhya-mahanandigari-portfolio/` prefixes in `404.html` to match.
 
 ## Updating
 
